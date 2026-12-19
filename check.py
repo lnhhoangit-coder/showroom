@@ -7,7 +7,7 @@ class Page(HTMLParser):
         super().__init__(); self.nodes=[]; self.feed(p.read_text())
     def handle_starttag(self,t,a): self.nodes.append((t,dict(a)))
 pages=list(root.glob('*.html'))
-assert len(pages)==7, [p.name for p in pages]
+assert len(pages)==28, [p.name for p in pages]
 for p in pages:
     doc=Page(p)
     assert any(t=='html' and a.get('lang')=='vi' for t,a in doc.nodes)
@@ -26,3 +26,8 @@ for p in pages:
             assert target.is_file(),(p,url)
             if u.fragment: assert any(d.get('id')==u.fragment for _,d in Page(target).nodes),(p,url)
 print(f'{len(pages)} pages verified: local assets, anchor links, no indexing and no customer forms')
+
+catalog=Page(root/'san-pham.html')
+cards=[a['data-product'] for t,a in catalog.nodes if t=='article' and 'data-product' in a]
+assert len(cards)==25 and set(cards)=={'ca-phe','dac-san','qua-bieu'},cards
+print('25 catalogue cards across all 3 product groups')
