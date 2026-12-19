@@ -1,0 +1,200 @@
+[
+  {
+    "id": "ca-phe-cao-nguyen",
+    "name": "Cà phê cao nguyên",
+    "cat": "Cà phê",
+    "size": "250 g",
+    "description": "Cà phê gói 250 g dành cho pha phin tại nhà. Có thể thưởng thức nguyên chất, thêm đá hoặc pha cùng sữa đặc tùy khẩu vị.",
+    "image": "/media/product-1.jpg"
+  },
+  {
+    "id": "ca-phe-rang-moc",
+    "name": "Cà phê rang mộc",
+    "cat": "Cà phê",
+    "size": "500 g",
+    "description": "Cà phê rang mộc gói 500 g, phù hợp để pha thường xuyên tại nhà. Thử pha phin đậm rồi thêm đá hoặc pha cùng sữa tươi.",
+    "image": "/media/product-2.jpg"
+  },
+  {
+    "id": "tra-thao-moc",
+    "name": "Trà thảo mộc",
+    "cat": "Trà",
+    "size": "100 g",
+    "description": "Trà thảo mộc gói 100 g cho một ấm trà ấm vào buổi chiều. Có thể thêm chút mật ong khi trà đã nguội bớt.",
+    "image": "/media/product-3.jpg"
+  },
+  {
+    "id": "tra-xanh-cao-nguyen",
+    "name": "Trà xanh cao nguyên",
+    "cat": "Trà",
+    "size": "100 g",
+    "description": "Trà xanh gói 100 g để pha ấm và rót mời khách. Pha từng lượt ngắn để điều chỉnh độ đậm theo khẩu vị.",
+    "image": "/media/product-4.jpg"
+  },
+  {
+    "id": "mat-ong-cao-nguyen",
+    "name": "Mật ong cao nguyên",
+    "cat": "Mật ong",
+    "size": "350 g",
+    "description": "Mật ong cao nguyên gói 350 g, có thể dùng cùng trà, phết lên bánh mì hoặc trộn với sữa chua cho bữa sáng.",
+    "image": "/media/product-5.jpg"
+  },
+  {
+    "id": "hat-mac-ca",
+    "name": "Hạt mắc ca",
+    "cat": "Nông sản",
+    "size": "250 g",
+    "description": "Hạt mắc ca gói 250 g dùng làm món ăn nhẹ, rắc lên yến mạch hoặc bày cùng trà khi có khách.",
+    "image": "/media/product-6.jpg"
+  },
+  {
+    "id": "bo-qua-huong-nui",
+    "name": "Bộ quà Hương Núi",
+    "cat": "Quà tặng",
+    "size": "Hộp quà",
+    "description": "Hộp quà gồm trà xanh, mật ong và hạt mắc ca theo mẫu tham khảo. Thành phần, quy cách đóng gói có thể thay đổi theo nhu cầu.",
+    "image": "/media/product-7.jpg"
+  },
+  {
+    "id": "bo-qua-tinh-hoa",
+    "name": "Bộ quà Tinh Hoa",
+    "cat": "Quà tặng",
+    "size": "Hộp quà",
+    "description": "Hộp quà tuyển chọn sản vật cao nguyên theo mẫu tham khảo. Thành phần, quy cách đóng gói có thể thay đổi theo nhu cầu.",
+    "image": "/media/product-8.jpg"
+  },
+  {
+    "id": "ca-phe-robusta-dak-lak",
+    "name": "Cà phê Robusta Đắk Lắk",
+    "cat": "Cà phê",
+    "size": "250 g",
+    "description": "Hạt rang cho ly cà phê pha phin đậm vị. Có thể xay ngay trước khi pha hoặc thưởng thức cùng sữa đặc.",
+    "image": "/media/ca-phe-robusta-dak-lak.webp",
+    "region": true
+  },
+  {
+    "id": "ca-phe-arabica-da-lat",
+    "name": "Cà phê Arabica Đà Lạt",
+    "cat": "Cà phê",
+    "size": "250 g",
+    "description": "Hạt rang dành cho pha giấy lọc hoặc pha máy. Thử uống nóng để cảm nhận hương cà phê rõ hơn.",
+    "image": "/media/ca-phe-arabica-da-lat.webp",
+    "region": true
+  },
+  {
+    "id": "cacao-nibs-rang",
+    "name": "Cacao nibs rang",
+    "cat": "Nông sản",
+    "size": "150 g",
+    "description": "Hạt cacao rang bẻ nhỏ, có vị đắng nhẹ và độ giòn. Dùng rắc lên sữa chua, yến mạch hoặc trộn vào bột bánh.",
+    "image": "/media/cacao-nibs-rang.webp",
+    "region": true
+  },
+  {
+    "id": "tieu-den-nguyen-hat",
+    "name": "Tiêu đen nguyên hạt",
+    "cat": "Gia vị",
+    "size": "100 g",
+    "description": "Hạt tiêu khô để xay trực tiếp lên món nướng, canh hoặc nước chấm. Phù hợp để sẵn trong cối xay gia vị.",
+    "image": "/media/tieu-den-nguyen-hat.webp",
+    "region": true
+  },
+  {
+    "id": "tra-vo-qua-ca-phe-cascara",
+    "name": "Trà vỏ quả cà phê Cascara",
+    "cat": "Trà",
+    "size": "80 g",
+    "description": "Vỏ quả cà phê sấy dùng để pha nước màu hổ phách. Thử uống ấm hoặc thêm đá và một lát cam.",
+    "image": "/media/tra-vo-qua-ca-phe-cascara.webp",
+    "region": true
+  },
+  {
+    "id": "hong-say-gion-da-lat",
+    "name": "Hồng sấy giòn Đà Lạt",
+    "cat": "Trái cây sấy",
+    "size": "120 g",
+    "description": "Lát hồng mỏng, giòn, dùng ăn nhẹ hoặc bày cùng trà. Có thể bẻ vụn để rắc lên ngũ cốc.",
+    "image": "/media/hong-say-gion-da-lat.webp",
+    "region": true
+  },
+  {
+    "id": "sau-rieng-say-thang-hoa",
+    "name": "Sầu riêng sấy thăng hoa",
+    "cat": "Trái cây sấy",
+    "size": "80 g",
+    "description": "Miếng sầu riêng sấy có kết cấu xốp giòn và hương đặc trưng. Dùng trực tiếp như món ăn nhẹ.",
+    "image": "/media/sau-rieng-say-thang-hoa.webp",
+    "region": true
+  },
+  {
+    "id": "khoai-lang-say-gion",
+    "name": "Khoai lang sấy giòn",
+    "cat": "Nông sản",
+    "size": "150 g",
+    "description": "Lát khoai lang sấy giòn để ăn cùng trà hoặc mang theo khi đi làm. Có thể dùng kèm các loại hạt.",
+    "image": "/media/khoai-lang-say-gion.webp",
+    "region": true
+  },
+  {
+    "id": "toi-tim",
+    "name": "Tỏi tím",
+    "cat": "Gia vị",
+    "size": "200 g",
+    "description": "Củ tỏi nhỏ dùng phi thơm, ướp món nướng hoặc pha nước chấm. Tách tép và đập dập ngay trước khi dùng.",
+    "image": "/media/toi-tim.webp",
+    "region": true
+  },
+  {
+    "id": "hat-dieu-rang-muoi",
+    "name": "Hạt điều rang muối",
+    "cat": "Nông sản",
+    "size": "250 g",
+    "description": "Hạt điều rang có vị bùi và mặn nhẹ. Dùng ăn nhẹ hoặc bày chung với trái cây sấy khi tiếp khách.",
+    "image": "/media/hat-dieu-rang-muoi.webp",
+    "region": true
+  },
+  {
+    "id": "xuan-an",
+    "name": "Xuân An",
+    "cat": "Quà Tết 2027",
+    "size": "Hộp kem · Đai xanh rêu",
+    "description": "Một ấm trà, chút mật ong và hạt mắc ca cho câu chuyện đầu năm.",
+    "image": "/media/xuan-an.webp",
+    "items": [
+      "Trà xanh cao nguyên 100 g",
+      "Mật ong cao nguyên 350 g",
+      "Hạt mắc ca 250 g"
+    ],
+    "gift": true
+  },
+  {
+    "id": "xuan-sum-vay",
+    "name": "Xuân Sum Vầy",
+    "cat": "Quà Tết 2027",
+    "size": "Hộp ngăn kéo · Đỏ đất",
+    "description": "Có cà phê cho buổi sáng và trà thảo mộc cho lúc cả nhà quây quần.",
+    "image": "/media/xuan-sum-vay.webp",
+    "items": [
+      "Cà phê cao nguyên 250 g",
+      "Trà thảo mộc 100 g",
+      "Mật ong cao nguyên 350 g",
+      "Hạt mắc ca 250 g"
+    ],
+    "gift": true
+  },
+  {
+    "id": "xuan-tri-an",
+    "name": "Xuân Tri Ân",
+    "cat": "Quà Tết 2027",
+    "size": "Hộp nắp gập · Xanh rêu",
+    "description": "Một hộp đủ vị để cảm ơn người thân, đồng nghiệp hoặc đối tác.",
+    "image": "/media/xuan-tri-an.webp",
+    "items": [
+      "Cà phê rang mộc 500 g",
+      "Trà xanh và trà thảo mộc 2 × 100 g",
+      "Mật ong cao nguyên 350 g",
+      "Hạt mắc ca 250 g"
+    ],
+    "gift": true
+  }
+]

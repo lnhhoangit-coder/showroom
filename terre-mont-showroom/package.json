@@ -1,0 +1,5 @@
+{
+ "name":"terre-mont-showroom","private":true,
+ "scripts":{"build":"node build.cjs","preview":"node build.cjs --preview"},
+ "dependencies":{"jose":"5.9.6"}
+}
