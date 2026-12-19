@@ -1,0 +1,36 @@
+@media (prefers-reduced-motion:no-preference){
+ .tm-reveal{animation:tm-reveal .65s cubic-bezier(.2,.7,.3,1) both}
+ @keyframes tm-reveal{from{opacity:.25;translate:0 22px}to{opacity:1;translate:0 0}}
+ .product{transition:transform .28s ease,box-shadow .28s ease}
+ .product>img{transition:scale .45s ease}
+ #cart{transform-origin:center}
+ .tm-cart-pulse{animation:tm-cart .45s ease}
+ @keyframes tm-cart{40%{transform:translateY(-4px) scale(1.06)}75%{transform:translateY(1px)}}
+ @media (hover:hover) and (pointer:fine){
+ .product:hover{transform:translateY(-5px);box-shadow:0 16px 36px #172d2424}
+ .product:hover>img{scale:1.025}
+ }
+}
+.product{overflow:hidden}
+.product:focus-within{box-shadow:0 0 0 2px #a68a52}
+#tm-cart-feedback{position:fixed;bottom:28px;left:50%;transform:translateX(-50%);z-index:1000;background:#234b39;color:#fff;padding:13px 22px;border-radius:10px;box-shadow:0 8px 24px #0003;max-width:calc(100vw - 40px);width:max-content;pointer-events:none;font-size:15px}
+#tm-cart-feedback:empty{display:none}
+
+.gift-card{position:relative;overflow:hidden}
+.gift-photo{position:relative;overflow:hidden;isolation:isolate}
+.gift-photo::after{content:"";position:absolute;inset:-30% -65%;z-index:1;pointer-events:none;background:linear-gradient(110deg,transparent 38%,rgba(255,244,213,.5) 50%,transparent 62%);transform:translateX(-70%);opacity:0}
+.gift-card:focus-within{outline:2px solid #b99a62;outline-offset:3px}
+@media(prefers-reduced-motion:no-preference){
+ .gift-card{transition:transform .35s ease,box-shadow .35s ease}
+ .gift-photo img{transition:scale .65s cubic-bezier(.2,.7,.3,1)}
+ @keyframes tm-gift-shine{0%{transform:translateX(-70%);opacity:0}20%{opacity:1}80%{opacity:1}100%{transform:translateX(70%);opacity:0}}
+ .gift-card.tm-reveal .gift-photo::after{animation:tm-gift-shine 1.1s ease .15s both}
+ .gift-card:focus-within{transform:translateY(-6px);box-shadow:0 18px 40px #10221930}
+ .gift-card:focus-within .gift-photo img{scale:1.035}
+ .gift-card:focus-within .gift-photo::after{animation:tm-gift-shine 1.1s ease both}
+ @media(hover:hover) and (pointer:fine){
+  .gift-card:hover{transform:translateY(-6px);box-shadow:0 18px 40px #10221930}
+  .gift-card:hover .gift-photo img{scale:1.035}
+  .gift-card:hover .gift-photo::after{animation:tm-gift-shine 1.1s ease both}
+ }
+}

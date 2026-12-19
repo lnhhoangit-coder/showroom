@@ -1,0 +1,6 @@
+{
+  "buildCommand": "node build-home.mjs && node postbuild-business.mjs && node product-content.mjs",
+  "outputDirectory": "public",
+  "rewrites": [{ "source": "/admin", "destination": "/admin/index.html" }],
+  "headers": [{ "source": "/(.*)", "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }] }]
+}
