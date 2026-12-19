@@ -6,7 +6,7 @@ Bản phát triển độc lập từ mã nguồn Business của terre-mont.verc
 
 Dùng Node.js 22 hoặc 24 trong thư mục đã giải nén.
 
-- Chạy `node build.cjs --preview` rồi mở `Terre-Mont-Preview.html`. Trang này dùng dữ liệu đóng gói và video 720p, không gọi Firebase hay Gemini. Nút tư vấn tìm theo từ khóa. Chia sẻ dùng thông tin sản phẩm vì đường dẫn trên máy riêng không thể gửi cho khách.
+- Chạy `node build.cjs --preview` rồi mở `Terre-Mont-Preview.html`. Trang này dùng dữ liệu đóng gói và video 720p, không gọi Firebase hay Gemini. Nút Nhắn Zalo mở kênh liên hệ trực tiếp khi có mạng. Chia sẻ dùng thông tin sản phẩm vì đường dẫn trên máy riêng không thể gửi cho khách.
 - Chạy `node build.cjs` để tạo thư mục `public`. Dùng máy chủ tĩnh hỗ trợ index.html trong thư mục con, ví dụ `python -m http.server 8080 --directory public`. Trang web trực tuyến đọc danh mục công khai từ Firebase. Máy chủ tĩnh không chạy API. Dùng trang xem thử ở trên để xem hoàn toàn ngoại tuyến.
 - Chạy `node verify.cjs` để kiểm tra đầu ra sau khi tạo trang.
 
@@ -23,7 +23,7 @@ Dùng Node.js 22 hoặc 24 trong thư mục đã giải nén.
 Dùng thư mục chứa vercel.json làm gốc với API Node.js ở api/. Cài phụ thuộc từ package.json nếu chạy API. Không đặt khóa máy chủ trong mã phía trình duyệt. Firebase web config trong internal/firebase-client.js là cấu hình công khai của ứng dụng hiện có.
 
 - SITE_URL mặc định là https://terre-mont.vercel.app. Đổi khi có tên miền chính thức và tạo lại trang.
-- GEMINI_API_KEY chỉ dùng trên máy chủ. API và mô hình kế thừa từ bản Business. Chưa kiểm thử với khóa thật. Nếu dịch vụ không khả dụng, trang hiển thị gợi ý theo từ khóa.
+- Đã tạm tắt trợ lý AI ở trang khách và quản trị. API cũ trả về 404 và không sử dụng khóa. Mã trước khi tắt nằm trong lịch sử Git của nhánh terre-mont-showroom tại 8c58bda.
 - Sự kiện tm-contact chỉ có tên kênh và mã sản phẩm. Không tự lưu báo cáo. GA_ID tùy chọn cho Google Analytics, mặc định tắt. Chỉ cấu hình khi đã chuẩn bị thông báo và cơ chế đồng ý thích hợp.
-- Trang giới thiệu cho phép lập chỉ mục. Trang quản trị, AI nội bộ và API có chỉ thị noindex. Không triển khai thư mục nguồn lên dịch vụ tĩnh công khai.
+- Trang giới thiệu cho phép lập chỉ mục. Trang quản trị, đường dẫn trợ lý cũ và API có chỉ thị noindex. Không triển khai thư mục nguồn lên dịch vụ tĩnh công khai.
 

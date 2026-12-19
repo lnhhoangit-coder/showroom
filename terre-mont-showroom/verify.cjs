@@ -21,3 +21,17 @@ for(const v of ['mang-den-mobile.mp4','mang-den.mp4']){
  assert(f.indexOf('moov')>0 && f.indexOf('moov')<f.indexOf('mdat'));
 }
 console.log('Kiểm tra thành công',products.length,'trang chi tiết và 2 video.');
+
+const assistantPattern = /data-ask|id="assistant"|Trợ lý AI|Tư vấn AI|generativelanguage|GEMINI_API_KEY|\/api\/ai|ai\.html#admin/i;
+for (const file of ['index.html','site.js','admin/index.html','ai-ui.js','ai.html', ...products.map(p=>'san-pham/'+p.id+'/index.html')]) {
+  assert(!assistantPattern.test(html(file)), file);
+}
+assert(main.includes('class="consult" data-channel="zalo"'));
+const disabled = require('./api/ai.js');
+assert(!assistantPattern.test(read('api/ai.js','utf8')));
+for(const method of ['GET','POST']){
+  let code;
+  disabled({method},{setHeader(){},status(n){code=n;return this},json(){}});
+  assert.equal(code,404);
+}
+console.log('Trợ lý đã tắt. Liên hệ Zalo đã sẵn sàng.');

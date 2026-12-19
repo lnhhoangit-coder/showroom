@@ -1,7 +1,7 @@
 'use strict';
 const $=id=>document.getElementById(id);
 const {products:initial,offline,images,video,analytics}=JSON.parse($('data').textContent);
-const {card,detail,esc}=renderKit(url=>images[url]||url,offline);
+const {card,detail,esc,path:productURL}=renderKit(url=>images[url]||url,offline);
 const fold=s=>String(s||'').normalize('NFD').replace(/\p{Diacritic}/gu,'').toLowerCase().replaceAll('đ','d').trim();
 const safeURL=s=>{try{const u=new URL(s);return u.protocol==='https:'&&!u.username&&!u.password?u:null}catch{return null}};
 const photo=s=>safeURL(s)?.href||(/^data:image\/jpeg;base64,[a-z0-9+/=]{1,250000}$/i.test(s)?s:'');
@@ -54,8 +54,22 @@ $('theme').onclick=()=>{
  root.dataset.theme=root.dataset.theme==='dark'?'light':'dark';
  try{localStorage.setItem('tm-showroom',root.dataset.theme)}catch{}
 };
+let focusIndex=0;
+const featured=['ca-phe-rang-moc','tra-xanh-cao-nguyen','mat-ong-cao-nguyen','bo-qua-huong-nui'];
+function showSpot(delta=0){
+ const list=featured.map(id=>products.find(p=>p.id===id)).filter(Boolean);
+ $('spot').hidden=!list.length;
+ if(!list.length)return;
+ focusIndex=(focusIndex+delta+list.length)%list.length;
+ const p=list[focusIndex],a=$('spot-link');
+ a.href=productURL(p);
+ a.innerHTML='<img src="'+esc(images[p.image]||p.image)+'" alt=""><span><small>Nổi bật &nbsp; / &nbsp; 0'+(focusIndex+1)+'</small><b>'+esc(p.name)+'</b></span>';
+}
+$('prev').onclick=()=>showSpot(-1);
+$('next').onclick=()=>showSpot(1);
 function render(){
- const items=products.filter(p=>!p.gift);
+ const rank=p=>featured.includes(p.id)?featured.indexOf(p.id):99;
+ const items=products.filter(p=>!p.gift).sort((a,b)=>rank(a)-rank(b));
  const choices=['Tất cả',...new Set(items.map(p=>p.cat).filter(Boolean)),'Tuyển chọn Tây Nguyên'];
  if(!choices.includes(category))category=choices[0];
  if($('filters').dataset.key!==JSON.stringify(choices)){
@@ -66,19 +80,23 @@ function render(){
  }
  for(const b of $('filters').children)b.setAttribute('aria-pressed',String(category===b.textContent));
  const q=fold($('q').value);
- const found=items.filter(p=>(category===choices[0]||category===p.cat||category===choices.at(-1)&&p.region)&&fold([p.name,p.cat,p.size,p.origin].join(' ')).includes(q));
+ const results=q&&category===choices[0]?[...items,...products.filter(p=>p.gift)]:items;
+ const found=results.filter(p=>(category===choices[0]||category===p.cat||category===choices.at(-1)&&p.region||category==='Quà tặng'&&p.gift)&&fold([p.name,p.cat,p.size,p.origin].join(' ')).includes(q));
  const shown=all?found:found.slice(0,8);
  $('items').innerHTML=shown.map(card).join('');
  $('more').hidden=found.length<=8;
  $('more').textContent=all?'Thu gọn ↑':'Xem thêm '+(found.length-8)+' sản phẩm ↓';
  $('count').textContent=found.length?shown.length+' / '+found.length+' sản phẩm':'Chưa tìm thấy sản phẩm. Thử từ khóa hoặc danh mục khác.';
+ $('reset').hidden=found.length>0;
  const markup=products.filter(p=>p.gift).map(card).join('');
  if($('gifts').innerHTML!==markup)$('gifts').innerHTML=markup;
  observe();
 }
+$('reset').onclick=()=>{$('q').value='';category='Tất cả';all=false;render();$('filters').scrollLeft=0;$('q').focus()};
 $('q').oninput=()=>{all=false;render()};
 $('more').onclick=()=>{all=!all;render();if(!all)$('shop').scrollIntoView();else $('items').children[8]?.focus()};
 const film=$('film');
+film.ontimeupdate=()=>{$('elapsed').style.transform='scaleX('+(film.currentTime/film.duration||0)+')'};
 let custom='',manualPause=false,disabled=false;
 function play(force=false){
  if(disabled||current||activeId||document.hidden||(!force&&(manualPause||reduce.matches||navigator.connection?.saveData)))return;
@@ -94,6 +112,52 @@ film.onerror=()=>{film.style.visibility='hidden';markPlaying(false)};
 $('play').onclick=()=>{manualPause=!film.paused;if(manualPause)film.pause();else play(true)};
 document.addEventListener('visibilitychange',()=>document.hidden?film.pause():play());
 reduce.addEventListener('change',()=>reduce.matches?film.pause():play());
+function bindDetails(){
+ const viewer=$('zoom');
+ document.querySelectorAll('.gallery button:not(#expand)').forEach(b=>b.onclick=()=>{$('primary').src=b.firstChild.src});
+ $('expand').onclick=()=>{
+  $('enlarged').src=$('primary').src;$('enlarged').alt=current.name;viewer.showModal();
+ };
+ $('inquire').onclick=()=>openBrief(current);
+ const nearby=products.filter(p=>p.id!==current.id);
+ const weight=p=>p.cat===current.cat?0:p.gift===current.gift?1:2;
+ $('related').querySelector('.grid').innerHTML=nearby.sort((a,b)=>weight(a)-weight(b)).slice(0,4).map(card).join('');
+ observe();
+}
+for(const modal of [$('request'),$('zoom')]){
+ modal.querySelector('.exit').onclick=()=>modal.close();
+ modal.onclick=e=>{if(e.target===modal)modal.close()};
+}
+function openBrief(p){
+ const isGift=!p||p.gift;
+ const select=$('gift-option');
+ $('brief').reset();
+ $('feedback').textContent='';
+ $('req-title').textContent=isGift?'Hỏi về quà tặng':p.name;
+ select.closest('label').hidden=!isGift;
+ $('brief').querySelector('.pair').hidden=!isGift;
+ select.replaceChildren(new Option('Nhờ tư vấn chọn mẫu',''),...products.filter(row=>row.gift).map(row=>new Option(row.name,row.name)));
+ select.value=p?.gift?p.name:'';
+ const d=new Date();
+ $('when').min=new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,10);
+ const refresh=()=>{
+   const item=isGift?'hộp quà'+(select.value?' '+select.value:' doanh nghiệp'):p.name+(p.size?' ('+p.size+')':'');
+   const qty=$('qty').value,when=$('when').value;
+   $('message').value='Chào TERRE MONT, tôi muốn được tư vấn về '+item+'.'+(qty?' Số lượng dự kiến '+qty+' hộp.':'')+(when?' Tôi cần nhận ngày '+when.split('-').reverse().join('/')+'.':'')+' Nhờ bạn gửi thêm thông tin và báo giá. Cảm ơn bạn!';
+   $('feedback').textContent='';
+ };
+ for(const el of [select,$('qty'),$('when')])el.oninput=refresh;
+ $('message').oninput=()=>{$('feedback').textContent=''};
+ refresh();$('request').showModal();
+}
+$('prepare').onclick=()=>openBrief(null);
+$('brief').onsubmit=async e=>{
+ e.preventDefault();
+ const message=$('message');
+ if(!message.value.trim()){message.focus();return}
+ try{await navigator.clipboard.writeText(message.value);$('feedback').textContent='Đã chép lời nhắn. Mở Zalo để dán và gửi.'}
+ catch{message.focus();message.select();$('feedback').textContent='Đã chọn nội dung. Hãy sao chép rồi mở Zalo.'}
+};
 function route(){
  const match=offline?location.hash.match(/^#sp\/([^/]+)/):location.pathname.match(/^\/san-pham\/([^/]+)\/?$/);
  try{activeId=match?decodeURIComponent(match[1]):''}catch{activeId='invalid'}
@@ -104,7 +168,7 @@ function route(){
    film.pause();
    $('detail').innerHTML=current?detail(current):'<h1>Chưa tìm thấy sản phẩm</h1><a href="'+(offline?'':'/')+'#shop">Xem danh mục →</a>';
    if(current){
-     document.querySelectorAll('.gallery button').forEach(b=>b.onclick=()=>{$('primary').src=b.firstChild.src});
+     bindDetails();
      $('share').onclick=async()=>{
        const info={title:current.name+' | TERRE MONT',text:current.name+' · '+current.size};
        if(!offline)info.url=location.href;
@@ -114,7 +178,7 @@ function route(){
      };
    }
  }else play();
- channels();
+ channels();quick();
 }
 if(offline){
  document.querySelectorAll('a[href^="/"]').forEach(a=>a.setAttribute('href',a.getAttribute('href').slice(1)||'#main'));
@@ -125,35 +189,13 @@ document.addEventListener('error',e=>{
  if(n.tagName==='IMG'&&!n.dataset.fallback){n.dataset.fallback='1';n.src=images['/media/logo.webp']||'/media/logo.webp'}
 },true);
 function quick(){
+ document.body.classList.toggle('over-film',!activeId&&scrollY<48);
  $('quick').hidden=!!activeId||$('hero').getBoundingClientRect().bottom>85||$('lien-he').getBoundingClientRect().top<innerHeight;
 }
 addEventListener('scroll',quick,{passive:true});
 addEventListener('resize',quick);
 addEventListener('hashchange',quick);
-render();route();quick();
-const panel=$('assistant');
-const input=$('ask').querySelector('textarea');
-if(offline){$('hint').textContent='Bản xem trước gợi ý theo từ khóa có trong danh mục. Tư vấn AI cần kết nối máy chủ.';document.querySelector('[data-ask]').lastChild.textContent='Tư vấn'}
-document.querySelector('[data-ask]').onclick=()=>{panel.showModal();input.focus()};
-panel.querySelector('.close').onclick=()=>panel.close();
-function suggest(q){
- const keys=fold(q).split(/\s+/).filter(k=>k.length>1&&!['toi','muon','cho','cua','voi','goi','co','mua','va','mot','can','ban','xin'].includes(k));
- const ranked=products.map(p=>[p,keys.reduce((n,k)=>n+(fold([p.name,p.cat,p.description,p.items].join(' ')).includes(k)?1:0),0)]).filter(([,n])=>n).sort((a,b)=>b[1]-a[1]);
- return ranked.slice(0,3).map(([p])=>p.name+' · '+p.size+'\n'+p.description).join('\n\n')||'Anh chị có thể hỏi về cà phê, trà, mật ong hoặc quà Tết. Vui lòng liên hệ qua Zalo để được tư vấn thêm.';
-}
-$('ask').onsubmit=async e=>{
- e.preventDefault();const question=input.value.trim();if(!question)return;
- const btn=e.target.querySelector('button');btn.disabled=true;
- $('answer').textContent='Đang tìm gợi ý…';
- try{
-   if(offline){$('answer').textContent=suggest(question);return}
-   const context=JSON.stringify({product:current?.name,phone:contacts.phone,instruction:'Chỉ tư vấn. Báo giá qua kênh liên hệ, không nhận đơn trên trang.',catalog:products.slice(0,40).map(({name,cat,size,description,items})=>({name,cat,size,description:description?.slice(0,200),items}))});
-   const r=await fetch('/api/ai',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question,context}),signal:AbortSignal.timeout(28000)});
-   if(!r.ok)throw Error();const result=await r.json();if(!result.text)throw Error();
-   $('answer').textContent=result.text;
- }catch{$('answer').textContent='AI tạm thời chưa kết nối. Gợi ý theo từ khóa trong danh mục:\n\n'+suggest(question)}
- finally{btn.disabled=false}
-};
+render();showSpot();route();
 if(!offline)import('/catalog-feed.js').then(({listen})=>listen((key,rows)=>{
  if(key==='products'){
    const map=new Map(initial.map(p=>[p.id,p]));
@@ -163,7 +205,7 @@ if(!offline)import('/catalog-feed.js').then(({listen})=>listen((key,rows)=>{
      const id=prior?.id||'tm-'+row.id;
      map.set(id,{...prior,id,name:row.name,cat:row.cat||prior?.cat||'Nông sản',size:row.size||prior?.size||'',image:photo(row.image)||prior?.image||'/media/logo.webp',gallery:String(row.gallery||'').split('\n').map(photo).filter(Boolean).slice(0,8),origin:row.origin,usage:row.usage,storage:row.storage,description:!row.description||row.description.startsWith('Sản phẩm minh họa')?prior?.description||'':row.description});
    }
-   products=[...map.values()];render();if(activeId)route();
+   products=[...map.values()];render();showSpot();if(activeId)route();
  }
  if(key==='settings'){
    contacts={...defaults,...Object.fromEntries(Object.entries(rows[0]||{}).filter(([,v])=>typeof v==='string'&&v.trim()))};channels();

@@ -8,10 +8,10 @@
 </head><body>
 <a href="#main" class="skip">Đến nội dung</a>
 <header><div class="wrap bar">
-<a class="brand" href="/"><img src="/media/mark.png" alt="" width="47" height="47"><span>TERRE MONT</span></a>
+<a class="brand" href="/"><img src="/media/mark.png" alt="" width="47" height="47"><span>TERRE MONT<small>NÔNG SẢN CAO NGUYÊN</small></span></a>
 <nav id="nav" aria-label="Điều hướng chính"><a href="/#shop">Sản phẩm</a><a href="/#tet">Quà Tết 2027</a><a href="/#story">Câu chuyện</a><a href="/#lien-he">Liên hệ</a></nav>
 <div class="tools"><button id="theme" class="icon" aria-label="Chuyển giao diện sáng tối"><svg viewBox="0 0 24 24"><path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/></svg></button>
-<button class="consult" data-ask><svg viewBox="0 0 24 24"><path d="m10 4 2.5 7 6.5 2.5-6.5 2.5-2.5 7-2.5-7L1 13.5 7.5 11ZM19 1v7m-3.5-3.5h7"/></svg>Tư vấn AI</button>
+<a class="consult" data-channel="zalo" href="https://zalo.me/0907029995"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11a9 9 0 0 1-9 9q-2 0-4-1l-5 2 1.5-5A9 9 0 1 1 21 11Z"/><path d="M8 10h8m-8 4h5"/></svg>Nhắn Zalo</a>
 <button id="menu" class="icon" aria-label="Mở menu" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24"><path d="M2 6h20M2 12h20M2 18h20"/></svg></button></div>
 </div></header>
 <main id="main">
@@ -20,23 +20,28 @@
 <section class="hero" id="hero">
 <video muted playsinline loop preload="none" id="film" aria-hidden="true"></video>
 <div class="wrap title">
-<p class="kicker">Nông sản Tây Nguyên</p>
-<h1 id="headline">Tinh hoa từ đất.<br>Hương vị từ núi.</h1>
-<p id="intro">Từ ly cà phê đầu ngày đến hộp quà trao tay, cùng khám phá những hương vị của miền cao nguyên.</p>
+<p class="kicker">Từ miền cao nguyên Việt Nam</p>
+<h1 id="headline">Tinh hoa từ đất.<br><em>Hương vị từ núi.</em></h1>
+<p id="intro">Cà phê, trà và những món quà mang theo hương vị Tây Nguyên.</p>
 <div class="actions"><a class="btn gold" href="#shop">Khám phá sản phẩm <span>↓</span></a><a class="textlink" href="#tet">Quà Tết 2027 <span>↗</span></a></div>
 </div>
-<div class="wrap footage"><span id="location"><svg viewBox="0 0 24 24"><path d="M20 10q0 5-8 12Q4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>Măng Đen</span><button class="icon" id="play" aria-label="Phát video">▶</button></div></section>
+<div class="wrap footage">
+<div class="scene"><button class="icon" id="play" aria-label="Phát video">▶</button><span class="track"><i id="elapsed"></i></span><span id="location"><svg viewBox="0 0 24 24"><path d="M20 10q0 5-8 12Q4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>Măng Đen</span></div>
+<section id="spot" aria-label="Sản phẩm nổi bật"><a id="spot-link" aria-live="polite"></a><div class="arrows">
+<button id="prev" aria-label="Sản phẩm nổi bật trước"><svg viewBox="0 0 24 24"><path d="m14 6-6 6 6 6"/></svg></button>
+<button id="next" aria-label="Sản phẩm nổi bật tiếp theo"><svg viewBox="0 0 24 24"><path d="m10 6 6 6-6 6"/></svg></button>
+</div></section></div></section>
 <section id="shop" class="wrap block">
-<div class="row"><div><p class="kicker">Danh mục sản phẩm</p><h2>Hương vị cao nguyên</h2></div>
+<div class="row"><div><p class="kicker">Bộ sưu tập TERRE MONT</p><h2>Sản vật chọn lọc</h2></div>
 <label class="search"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type="search" aria-label="Tìm sản phẩm" id="q" placeholder="Tìm sản phẩm"></label></div>
 <div id="filters" role="group" aria-label="Lọc theo danh mục"></div>
 <div id="items" class="grid"><!--cards--></div>
-<div class="more"><button class="btn" id="more" hidden></button><p id="count" role="status"></p></div>
+<div class="more"><button class="btn" id="more" hidden></button><p id="count" role="status"></p><button id="reset" class="textlink" hidden>Xem lại tất cả</button></div>
 </section>
 <section id="tet"><div class="wrap block">
-<p class="kicker">Bộ sưu tập Tết 2027</p><h2>Gửi chút hương núi<br>về nhà dịp Tết</h2>
+<div class="gift-intro"><div><p class="kicker">Bộ sưu tập Tết 2027</p><h2>Gửi chút hương núi<br><em>về nhà dịp Tết</em></h2></div><p>Một hộp quà cho bữa trà đầu năm, một lời chúc gửi gia đình, một lời cảm ơn người đã đồng hành.</p></div>
 <div id="gifts" class="grid"><!--gifts--></div>
-<div class="corporate"><div><h3>Quà tặng doanh nghiệp</h3><p>Cho chúng tôi biết số lượng, ngân sách và ngày cần nhận. TERRE MONT sẽ cùng anh chị chọn hộp quà phù hợp.</p></div><a class="btn gold" data-channel="zalo" href="https://zalo.me/0907029995">Tư vấn qua Zalo <span>↗</span></a></div>
+<div class="corporate"><div><h3>Quà tặng doanh nghiệp</h3><p>Chọn mẫu hộp, số lượng và ngày cần nhận để chuẩn bị lời nhắn cho TERRE MONT.</p></div><button class="btn gold" id="prepare">Hỏi về quà tặng <span>↗</span></button></div>
 </div></section>
 <section id="story" class="wrap block split"><img loading="lazy" src="/media/highlands.jpg" alt="Ánh bình minh trên những triền đồi cao nguyên"><div><p class="kicker">Câu chuyện TERRE MONT</p><h2>Từ đất lành<br>đến bàn nhà</h2>
 <p id="storytext">Một ly cà phê pha phin trước giờ làm, ấm trà khi nhà có khách, chút mật ong cho bữa sáng. TERRE MONT bắt đầu từ những khoảnh khắc quen thuộc ấy.</p>
@@ -44,11 +49,19 @@
 <a class="textlink" href="#shop">Xem sản phẩm <span>↑</span></a></div></section>
 <section id="news" class="wrap" hidden></section>
 </div></main>
-<footer id="lien-he"><div class="wrap"><div class="row"><div><p class="kicker">Liên hệ TERRE MONT</p><h2>Cùng chọn món quà<br>cho người anh chị quý.</h2><p id="contact-info"></p></div>
+<footer id="lien-he"><div class="wrap"><div class="row"><div><p class="kicker">Liên hệ TERRE MONT</p><h2>Cùng chọn một món quà<br>để gửi lời thương.</h2><p id="contact-info"></p></div>
 <div class="channels"><a data-channel="zalo" href="https://zalo.me/0907029995">Nhắn Zalo <span>↗</span></a><a data-channel="phone" href="tel:0907029995">0907 029 995 <span>↗</span></a><a data-channel="messenger" href="https://m.me/100084456476146">Messenger <span>↗</span></a><a data-channel="facebook" href="https://www.facebook.com/profile.php?id=100084456476146">Fanpage Facebook <span>↗</span></a></div></div>
 <div class="bottom"><b>© TERRE MONT</b><span>Hình ảnh và mẫu quà mang tính minh họa.</span><a href="#main">Về đầu trang ↑</a></div></div></footer>
-<dialog id="assistant" aria-labelledby="ask-title"><button class="icon close" aria-label="Đóng">×</button><p class="kicker">TERRE MONT</p><h2 id="ask-title">Tư vấn sản phẩm</h2><p id="hint">Hỏi về hương vị, quy cách hoặc gợi ý quà tặng. Vui lòng không nhập thông tin cá nhân.</p>
-<form id="ask"><textarea aria-label="Câu hỏi" required maxlength="800" placeholder="Tôi muốn tặng một hộp quà có trà và mật ong…"></textarea><button class="btn solid">Gợi ý cho tôi →</button></form><p id="answer" role="status"></p><a class="textlink" data-channel="zalo" href="https://zalo.me/0907029995">Tư vấn trực tiếp qua Zalo ↗</a></dialog>
 <aside id="quick" hidden aria-label="Liên hệ nhanh"><a data-channel="zalo" href="https://zalo.me/0907029995" aria-label="Nhắn Zalo">Zalo</a><a data-channel="phone" href="tel:0907029995" aria-label="Gọi TERRE MONT"><svg viewBox="0 0 24 24"><path d="M7 3H4q-2 0-2 2c0 9 8 17 17 17q2 0 2-2v-4l-5-2-2 2q-5-2-6-6l2-2Z"/></svg></a></aside>
+<dialog id="zoom" aria-label="Ảnh sản phẩm"><button class="exit" aria-label="Đóng ảnh">×</button><img id="enlarged" alt=""></dialog>
+<dialog id="request" aria-labelledby="req-title">
+<button class="exit" aria-label="Đóng">×</button><p class="kicker">TERRE MONT</p><h2 id="req-title">Hỏi về quà tặng</h2>
+<form id="brief">
+<label>Mẫu hộp<select id="gift-option"><option value="">Nhờ tư vấn chọn mẫu</option></select></label>
+<div class="pair"><label>Số hộp dự kiến<input id="qty" type="number" min="1" max="99999" step="1" placeholder="Ví dụ 30"></label><label>Ngày cần nhận<input type="date" id="when"></label></div>
+<label>Lời nhắn<textarea rows="4" id="message" maxlength="1200"></textarea></label>
+<p>Chép lời nhắn rồi dán vào Zalo. Trang này không lưu yêu cầu hay tự gửi tin.</p>
+<div class="actions"><button class="btn solid">Chép lời nhắn</button><a class="textlink" data-channel="zalo" href="https://zalo.me/0907029995">Mở Zalo ↗</a></div>
+<small id="feedback" role="status"></small></form></dialog>
 <!--data-->
 <script src="/site.js" defer></script></body></html>
