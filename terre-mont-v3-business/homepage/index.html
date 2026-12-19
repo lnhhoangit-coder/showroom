@@ -1,0 +1,130 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>TERRE MONT BUSINESS | Nông sản cao nguyên</title><script>
+  (() => {
+    const storageKey = 'terre-mont:store-theme';
+    const systemTheme = matchMedia('(prefers-color-scheme: dark)');
+    const validTheme = value => ['auto', 'light', 'dark'].includes(value);
+    let preference = 'auto';
+    try {
+      const stored = localStorage.getItem(storageKey);
+      if (validTheme(stored)) preference = stored;
+    } catch {}
+    const applyTheme = () => {
+      document.documentElement.dataset.storeTheme =
+        preference === 'auto' ? (systemTheme.matches ? 'dark' : 'light') : preference;
+    };
+    applyTheme();
+    systemTheme.addEventListener('change', applyTheme);
+    document.addEventListener('DOMContentLoaded', () => {
+      const control = document.getElementById('store-theme');
+      control.value = preference;
+      control.addEventListener('change', () => {
+        preference = validTheme(control.value) ? control.value : 'auto';
+        try { localStorage.setItem(storageKey, preference); } catch {}
+        applyTheme();
+      });
+    });
+  })();
+</script><link rel="stylesheet" href="/admin.css"><link rel="stylesheet" href="/home.css?v=video-net"><meta name="description" content="Khám phá danh mục nông sản Tây Nguyên và bộ quà Tết 2027 của TERRE MONT."></head><body class="storefront"><a class="skip-link" href="#main">Đến nội dung chính</a><header class="store-header"><a class="brand" href="/" aria-label="TERRE MONT, trang chủ"><img src="/media/logo.webp" alt="" width="40" height="40"><b id="brand">TERRE MONT BUSINESS</b></a><nav class="store-nav" aria-label="Điều hướng chính">
+      <a href="/" aria-current="page">Trang chủ</a>
+      <div class="nav-group">
+        <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="nav-products">Sản phẩm <span aria-hidden="true"></span></button>
+        <div class="nav-panel nav-panel-wide" id="nav-products" hidden>
+          <div class="nav-panel-top">
+            <a href="#shop" data-catalog="Tất cả">Xem tất cả sản phẩm <span aria-hidden="true">→</span></a>
+            <a href="#shop" data-catalog="series:tay-nguyen">Tuyển chọn Tây Nguyên <span aria-hidden="true">→</span></a>
+          </div>
+          <div class="nav-categories" id="nav-categories"></div>
+        </div>
+      </div>
+      <div class="nav-group">
+        <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="nav-gifts">Quà Tết 2027 <span aria-hidden="true"></span></button>
+        <div class="nav-panel" id="nav-gifts" hidden>
+          <a href="#tet" class="nav-collection-link">Xem bộ sưu tập <span aria-hidden="true">→</span></a>
+          <ul class="nav-links">
+            <li><a href="#xuan-an">Xuân An</a></li>
+            <li><a href="#xuan-sum-vay">Xuân Sum Vầy</a></li>
+            <li><a href="#xuan-tri-an">Xuân Tri Ân</a></li>
+          </ul>
+        </div>
+      </div>
+      <a href="#story">Câu chuyện</a>
+      <a href="#lien-he">Liên hệ</a>
+    </nav><div class="store-controls">
+      <select id="store-theme" class="theme-select" aria-label="Chế độ sáng tối">
+        <option value="auto">Tự động</option>
+        <option value="light">Sáng</option>
+        <option value="dark">Tối</option>
+      </select>
+      <button id="cart" type="button" aria-haspopup="dialog">Giỏ (0)</button>
+    </div></header><main id="main" class="store-main"><section class="hero" id="hero" aria-labelledby="headline">
+  <video class="hero-film" id="hero-film" muted playsinline loop preload="none" aria-hidden="true" tabindex="-1"></video>
+  <div class="hero-content">
+    <p class="eyebrow">Nông sản cao nguyên</p>
+    <h1 id="headline">Tinh hoa từ đất.<br>Hương vị từ núi.</h1>
+    <p id="subtitle">Cà phê cho buổi sáng, trà cho buổi chuyện trò và những món quà mang hương vị cao nguyên.</p>
+    <div class="hero-actions"><a class="store-cta" href="#shop">Khám phá sản phẩm</a><a class="store-cta outline" href="#tet">Xem quà Tết 2027</a></div>
+  </div>
+  <button class="hero-motion" type="button" id="hero-motion" hidden>Phát video nền</button>
+</section><section class="wrap catalog" id="shop" aria-labelledby="shop-title">
+  <div class="section-intro"><div><h2 id="shop-title">Sản phẩm nổi bật</h2><p>Khám phá cà phê, trà, gia vị và trái cây sấy. Chọn “Tuyển chọn Tây Nguyên” để xem 10 món mới.</p></div>
+  <div class="toolbar"><select id="cat" aria-label="Danh mục sản phẩm"></select><input id="q" type="search" placeholder="Tìm sản phẩm" aria-label="Tìm sản phẩm"></div></div>
+  <p class="store-mode" id="mode" role="status">Đang tải danh mục sản phẩm…</p>
+  <div id="items" class="items"></div>
+</section>
+<section class="tet" id="tet" aria-labelledby="tet-title">
+  <div class="wrap">
+    <div class="tet-feature">
+      <div class="tet-intro"><p class="eyebrow">Bộ sưu tập Tết 2027</p><h2 id="tet-title">Gửi chút hương núi<br>về nhà dịp Tết</h2><p>Ba gợi ý hộp quà cho chuyến về thăm nhà, buổi gặp đầu năm và lời cảm ơn gửi đến người đã đồng hành.</p></div>
+      <div class="atlas-photo gift-collection-photo" style="--cols:2;--rows:2;--col:1;--row:1"><img src="/media/terre-mont-hop-qua-2027.jpg" width="1200" height="1200" alt="Bộ ba mẫu hộp quà TERRE MONT tông kem, đỏ đất và xanh rêu" loading="lazy" decoding="async"></div>
+    </div>
+    <div class="gift-grid">
+      <article class="gift-card" id="xuan-an"><div class="atlas-photo gift-photo" style="--cols:2;--rows:2;--col:0;--row:0"><img src="/media/terre-mont-hop-qua-2027.jpg" alt="Hộp Xuân An tông kem, đai xanh rêu và logo TERRE MONT ép kim" width="1200" height="1200" loading="lazy" decoding="async"></div><div class="gift-copy"><h3>Xuân An</h3><p class="gift-style">Hộp kem · Đai xanh rêu</p><p class="gift-price">500.000.000 ₫</p><p>Một ấm trà, chút mật ong và hạt mắc ca cho câu chuyện đầu năm.</p><ul><li>Trà xanh cao nguyên · 100 g</li><li>Mật ong cao nguyên · 350 g</li><li>Hạt mắc ca · 250 g</li></ul></div></article>
+      <article class="gift-card" id="xuan-sum-vay"><div class="atlas-photo gift-photo" style="--cols:2;--rows:2;--col:1;--row:0"><img src="/media/terre-mont-hop-qua-2027.jpg" alt="Hộp ngăn kéo Xuân Sum Vầy màu đỏ đất với đai vàng champagne" width="1200" height="1200" loading="lazy" decoding="async"></div><div class="gift-copy"><h3>Xuân Sum Vầy</h3><p class="gift-style">Hộp ngăn kéo · Đỏ đất</p><p class="gift-price">700.000.000 ₫</p><p>Có cà phê cho buổi sáng và trà thảo mộc cho lúc cả nhà quây quần.</p><ul><li>Cà phê cao nguyên · 250 g</li><li>Trà thảo mộc · 100 g</li><li>Mật ong cao nguyên · 350 g</li><li>Hạt mắc ca · 250 g</li></ul></div></article>
+      <article class="gift-card" id="xuan-tri-an"><div class="atlas-photo gift-photo" style="--cols:2;--rows:2;--col:0;--row:1"><img src="/media/terre-mont-hop-qua-2027.jpg" alt="Hộp nắp gập Xuân Tri Ân xanh rêu, nơ kem và logo TERRE MONT ép kim" width="1200" height="1200" loading="lazy" decoding="async"></div><div class="gift-copy"><h3>Xuân Tri Ân</h3><p class="gift-style">Hộp nắp gập · Xanh rêu</p><p class="gift-price">1.000.000.000 ₫</p><p>Một hộp đủ vị để gửi lời cảm ơn đến người thân, đồng nghiệp hoặc đối tác.</p><ul><li>Cà phê rang mộc · 500 g</li><li>Trà xanh và trà thảo mộc · 2 × 100 g</li><li>Mật ong cao nguyên · 350 g</li><li>Hạt mắc ca · 250 g</li></ul></div></article>
+    </div>
+    <p class="tet-note">Mẫu hộp quà để tham khảo. Bộ quà chưa mở bán.</p>
+  </div>
+</section><section class="story" id="story" aria-labelledby="story-title">
+  <div class="wrap story-layout">
+    <div class="story-photo"><img src="/media/product-1.jpg" width="640" height="640" alt="Cà phê cao nguyên TERRE MONT" loading="lazy"></div>
+    <div><p class="eyebrow">Câu chuyện thương hiệu</p><h2 id="story-title">Từ đất lành đến bàn nhà</h2>
+      <div id="story-default">
+        <p>TERRE MONT bắt đầu từ một câu hỏi giản dị: làm sao để hương vị cao nguyên có mặt thường xuyên hơn trong đời sống hằng ngày? Có thể là ly cà phê pha phin trước giờ làm, ấm trà rót mời khách hay một hũ mật ong để cả nhà dùng vào bữa sáng.</p>
+        <p>Từ cà phê, trà, mật ong đến hạt mắc ca, TERRE MONT chọn những món có thể thưởng thức theo nhiều cách. Cà phê hợp với nhịp sáng chậm, trà dành cho lúc muốn ngồi lâu thêm một chút, còn mật ong và mắc ca dễ tìm được chỗ trong căn bếp mỗi nhà.</p>
+        <p>Khi những món ấy được xếp vào hộp quà, chúng mang theo một lời mời giản dị: pha một ấm trà, mở hộp cùng nhau và dành thời gian cho người mình quý.</p>
+      </div><p id="storytext" hidden></p>
+      <a class="story-link" href="#shop">Khám phá hương vị cao nguyên →</a>
+    </div>
+  </div>
+</section><section class="wrap" id="news" hidden><h2>Tin tức</h2><div id="posts"></div></section><section id="lien-he" class="support-section" aria-labelledby="support-heading">
+  <div class="wrap">
+    <div class="support-layout">
+      <div>
+        <h2 id="support-heading">Liên hệ</h2>
+        <p class="support-intro">Anh chị cần tư vấn sản phẩm, đặt hộp quà hay hỗ trợ đơn hàng? Chọn kênh liên hệ phù hợp bên cạnh.</p>
+        <ul class="support-topics">
+          <li><strong>Tư vấn sản phẩm</strong><span>Hỏi về hương vị, quy cách, cách dùng và bảo quản.</span></li>
+          <li><strong>Quà tặng và mua số lượng lớn</strong><span>Gửi số lượng, ngân sách dự kiến và ngày cần nhận để được tư vấn hộp quà phù hợp.</span></li>
+          <li><strong>Đơn hàng, giao hàng và đổi trả</strong><span>Chuẩn bị mã đơn, số điện thoại đặt hàng và ảnh sản phẩm nếu cần hỗ trợ.</span></li>
+        </ul>
+      </div>
+      <div class="support-card">
+        <h3>Kênh hỗ trợ</h3>
+        <div class="support-channels"><div class="support-channel" data-channel="zalo"><span class="support-icon support-icon-zalo" aria-hidden="true">Z</span><span class="support-channel-copy"><strong>Nhắn Zalo</strong><small>Chờ cập nhật</small></span><a hidden class="support-link" aria-label="Nhắn Zalo"></a></div><div class="support-channel" data-channel="messenger"><span class="support-icon support-icon-messenger" aria-hidden="true"></span><span class="support-channel-copy"><strong>Nhắn Messenger</strong><small>Chờ cập nhật</small></span><a hidden class="support-link" aria-label="Nhắn Messenger"></a></div><div class="support-channel" data-channel="phone"><span class="support-icon support-icon-phone" aria-hidden="true">☎</span><span class="support-channel-copy"><strong>Gọi hotline</strong><small>Chờ cập nhật</small></span><a hidden class="support-link" aria-label="Gọi hotline"></a></div><div class="support-channel" data-channel="email"><span class="support-icon support-icon-email" aria-hidden="true">@</span><span class="support-channel-copy"><strong>Gửi email</strong><small>Chờ cập nhật</small></span><a hidden class="support-link" aria-label="Gửi email"></a></div></div>
+        <a class="support-more" id="support-facebook" hidden target="_blank" rel="noopener noreferrer">Mở trang Facebook <span aria-hidden="true">→</span></a>
+        <dl class="support-info" id="support-info" hidden></dl>
+      </div>
+    </div>
+  </div>
+</section></main><footer class="wrap store-footer"><b>TERRE MONT</b><p id="contact"></p><a href="/admin">Quản trị</a></footer><div class="support-widget" id="support-widget">
+  <div class="support-popover" id="support-popover" hidden>
+    <div class="support-popover-header"><strong>Hỗ trợ TERRE MONT</strong><button type="button" id="support-close" aria-label="Đóng hỗ trợ">×</button></div>
+    <div class="support-channels"><div class="support-channel" data-channel="zalo"><span class="support-icon support-icon-zalo" aria-hidden="true">Z</span><span class="support-channel-copy"><strong>Nhắn Zalo</strong><small>Chờ cập nhật</small></span><a hidden class="support-link" aria-label="Nhắn Zalo"></a></div><div class="support-channel" data-channel="messenger"><span class="support-icon support-icon-messenger" aria-hidden="true"></span><span class="support-channel-copy"><strong>Nhắn Messenger</strong><small>Chờ cập nhật</small></span><a hidden class="support-link" aria-label="Nhắn Messenger"></a></div><div class="support-channel" data-channel="phone"><span class="support-icon support-icon-phone" aria-hidden="true">☎</span><span class="support-channel-copy"><strong>Gọi hotline</strong><small>Chờ cập nhật</small></span><a hidden class="support-link" aria-label="Gọi hotline"></a></div></div>
+    <a class="support-more" href="#lien-he">Xem tất cả thông tin liên hệ <span aria-hidden="true">→</span></a>
+  </div>
+  <button class="support-fab" type="button" id="support-toggle" aria-expanded="false" aria-controls="support-popover">
+    <span class="support-bubble support-bubble-zalo" aria-hidden="true">Z</span><span class="support-bubble support-bubble-messenger" aria-hidden="true"></span><span>Hỗ trợ</span>
+  </button>
+</div><dialog id="basket"></dialog><script type="module" src="/shop.js?v=video-anh-gui"></script><script>new MutationObserver(ms=>{for(const m of ms)for(const n of m.addedNodes){if(n.nodeType===3)n.textContent=n.textContent.replace(/V3\s*/gi,"").replace(/\bTEST\b/gi,"").replace(/thử nghiệm/gi,"tham khảo");else if(n.nodeType===1){const w=document.createTreeWalker(n,NodeFilter.SHOW_TEXT);let t;while(t=w.nextNode())t.textContent=t.textContent.replace(/V3\s*/gi,"").replace(/\bTEST\b/gi,"").replace(/thử nghiệm/gi,"tham khảo")}}}).observe(document.body,{childList:true,subtree:true});</script></body></html>
+
+
