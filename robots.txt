@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /showroom/
+Sitemap: https://lnhhoangit-coder.github.io/showroom/sitemap.xml
