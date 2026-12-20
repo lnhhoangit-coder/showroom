@@ -173,7 +173,41 @@ body:has(dialog[open]){overflow:hidden}
 #zoom-nav button{width:44px;height:44px;border:1px solid var(--line);border-radius:50%;color:var(--ink);font-size:22px}
 #zoom-nav button:is(:hover,:focus-visible){background:var(--ink);color:var(--base)}
 @media(max-width:740px){.gallery .thumb img{width:55px;height:55px}}
-#copied{overflow-wrap:anywhere}.secondary{flex-wrap:wrap;row-gap:10px}.secondary button{min-height:42px}.detail .actions{flex-wrap:wrap}</style>
+#copied{overflow-wrap:anywhere}.secondary{flex-wrap:wrap;row-gap:10px}.secondary button{min-height:42px}.detail .actions{flex-wrap:wrap}
+.title .kicker,.detail .kicker{display:flex;align-items:center;gap:14px}
+.title .kicker:before,.detail .kicker:before{content:"";width:36px;height:1px;background:currentColor}
+#headline em{color:#f6dbab}
+.picks{display:grid;grid-template-columns:repeat(3,1fr);padding:24px 0;border-bottom:1px solid var(--line)}
+.picks a{display:flex;gap:clamp(12px,1.6vw,28px);align-items:center;padding:0 8%;font:600 clamp(17px,1.65vw,26px)/1.2 var(--serif)}
+.picks a+a{border-left:1px solid var(--line)}
+.picks a:first-child{padding-left:0}.picks a:last-child{padding-right:0}
+.picks small{display:block;font:400 13px/1.4 TM,sans-serif;color:var(--muted);margin-top:6px}
+.picks i{margin-left:auto;color:var(--accent);font:400 24px/1 sans-serif}
+.picks img{width:clamp(62px,6vw,90px);aspect-ratio:1;border-radius:50%;object-fit:cover;background:#eee7da}
+.picks a:hover span{color:var(--accent)}
+.detail>div+div{min-width:0}
+.detail .spec{display:grid;grid-template-columns:minmax(90px,24%) 1fr;gap:12px;border-top:1px solid var(--line);padding:14px 0;line-height:1.55;font-size:15px}
+.detail .spec b{color:var(--accent)}
+.detail .actions .btn{border-radius:6px}
+.detail .secondary{gap:8px 20px;padding-top:8px}
+.detail .secondary button{margin:0;min-height:44px}
+#copied:empty{display:none}.detail small{display:block;margin-top:15px}
+.detail .gallery{align-self:start}
+@media(min-width:1000px) and (min-height:800px){.detail .gallery{position:sticky;top:calc(var(--bar) + 18px)}}
+@media(max-width:740px){
+.picks{padding:18px 0;gap:0}.picks a{flex-direction:column;text-align:center;padding:0 3px;gap:9px;font-size:clamp(13px,3.65vw,18px)}
+.picks a i{display:none}.picks small{font-size:11px;margin-top:4px}.picks img{width:clamp(55px,17vw,80px)}
+.title .kicker{letter-spacing:.12em;gap:8px}.title .kicker:before{width:22px}
+.hero .actions{flex-flow:row wrap;gap:12px 16px}.hero .btn,.hero .textlink{min-height:44px;font-size:13px}
+#shop{padding-top:34px}.detail{gap:22px;margin-top:16px}.detail h1{font-size:clamp(31px,8vw,42px)}
+.detail p:not(.kicker){margin:14px 0;font-size:16px}.detail .spec{font-size:14px}
+.detail .actions{display:grid;grid-template-columns:1fr 1fr}.detail .actions .btn{width:100%;padding:11px 5px;font-size:14px}.detail .actions .solid{grid-column:1/-1}
+.detail .secondary{justify-content:space-between;gap:0 12px}.detail .secondary #inquire{width:100%;justify-content:center}
+.album-bar button,#filters button{min-height:44px}.album-bar button{width:44px}
+.gallery #expand #primary{max-height:52svh}
+}
+@media(prefers-reduced-motion:no-preference){.picks img,.picks i{transition:transform .35s}.picks a:hover img{transform:scale(1.05)}.picks a:hover i{transform:translate(3px,-3px)}}
+</style>
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('tm-showroom')||'light'}catch{}</script>
 </head><body>
 <a href="#main" class="skip">Đến nội dung</a>
@@ -209,7 +243,7 @@ body:has(dialog[open]){overflow:hidden}
 <button id="prev" aria-label="Sản phẩm nổi bật trước"><svg viewBox="0 0 24 24"><path d="m14 6-6 6 6 6"/></svg></button>
 <button id="next" aria-label="Sản phẩm nổi bật tiếp theo"><svg viewBox="0 0 24 24"><path d="m10 6 6 6-6 6"/></svg></button>
 </div></section></div></section>
-<section id="shop" class="wrap block">
+<section class="wrap picks" aria-label="Chọn nhanh theo nhu cầu"><a href="#shop" data-pick="Cà phê"><img alt="" src="./tmweb-terre-mont-robusta-80-arabica-20.webp"><span>Chọn vị cà phê<small>5 sản phẩm</small></span><i aria-hidden="true">↗</i></a><a href="#shop" data-pick="Trà"><img alt="" src="./tmweb-product-4.jpg"><span>Chọn trà<small>3 sản phẩm</small></span><i aria-hidden="true">↗</i></a><a href="#tet" data-pick="Quà Tết 2027"><img alt="" src="./tmweb-xuan-an.webp"><span>Chọn quà Tết<small>3 mẫu hộp</small></span><i aria-hidden="true">↗</i></a></section><section id="shop" class="wrap block">
 <div class="row"><div><p class="kicker">Bộ sưu tập TERRE MONT</p><h2>Sản vật chọn lọc</h2></div>
 <label class="search"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type="search" aria-label="Tìm sản phẩm" id="q" placeholder="Tìm sản phẩm"></label></div>
 <div id="filters" role="group" aria-label="Lọc theo danh mục"></div>
@@ -357,7 +391,7 @@ function render(){
  }
  for(const b of $('filters').children)b.setAttribute('aria-pressed',String(category===b.textContent));
  const q=searchTerms($('q').value);
- const results=q.length&&[choices[0],'Quà tặng'].includes(category)?[...items,...products.filter(p=>p.gift)]:items;
+ const results=(category==='Quà tặng'||(q.length&&category===choices[0]))?[...items,...products.filter(p=>p.gift)]:items;
  const found=results.filter(p=>{
    const allowed=category===choices[0]||category===p.cat||category===choices.at(-1)&&p.region||category==='Quà tặng'&&p.gift;
    const words=searchTerms([p.name,p.cat,p.size,p.origin,p.gift?'Quà Tết 2027':''].join(' '));
@@ -470,7 +504,7 @@ function openBrief(p){
  const refresh=()=>{
    const item=isGift?'hộp quà'+(select.value?' '+select.value:' doanh nghiệp'):p.name+(p.size?' ('+p.size+')':'');
    const qty=$('qty').value,when=$('when').value;
-   $('message').value='Chào TERRE MONT, tôi muốn được tư vấn về '+item+'.'+(qty?' Số lượng dự kiến '+qty+' hộp.':'')+(when?' Tôi cần nhận ngày '+when.split('-').reverse().join('/')+'.':'')+' Nhờ bạn gửi thêm thông tin và báo giá. Cảm ơn bạn!';
+   $('message').value='Chào TERRE MONT, tôi muốn được tư vấn về '+item+'.'+(qty?' Số lượng dự kiến '+qty+' hộp.':'')+(when?' Tôi cần nhận ngày '+when.split('-').reverse().join('/')+'.':'')+' Nhờ bạn gửi thêm thông tin và báo giá. Cảm ơn bạn!'+(p&&(!isGift||select.value===p.name)?' '+document.querySelector('link[rel=canonical]').href:'');
    $('feedback').textContent='';
  };
  for(const el of [select,$('qty'),$('when')])el.oninput=refresh;
@@ -560,4 +594,20 @@ if(!offline)import('/catalog-feed.js').then(({listen})=>listen((key,rows)=>{
    }
  }
 })).catch(()=>console.info('Đang dùng danh mục có sẵn.'));
+
+function pickCollection(name){
+ category=name;all=false;$('q').value='';render();
+ const bar=$('filters'),selected=bar.querySelector('[aria-pressed="true"]');
+ if(selected)bar.scrollLeft+=selected.getBoundingClientRect().left-bar.getBoundingClientRect().left-14;
+}
+document.querySelectorAll('[data-pick]').forEach(a=>a.onclick=()=>{if(a.hash==='#shop')pickCollection(a.dataset.pick)});
+document.querySelectorAll('a[href="#shop"],a[href="./#shop"]').forEach(a=>{if(!a.dataset.pick)a.onclick=()=>pickCollection('Tất cả')});
+function detailLayout(){
+ document.querySelectorAll('.detail>div+div>div').forEach(row=>{
+  const b=row.firstElementChild;if(b?.tagName!=='B')return;
+  const value=document.createElement('span');value.textContent=row.textContent.slice(b.textContent.length).replace(/^\s*·\s*/,'');
+  row.replaceChildren(b,value);row.className='spec';
+ });
+}
+detailLayout();
 </script></body></html>
